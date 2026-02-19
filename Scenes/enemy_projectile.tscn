@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://ctkqffom3a4g6"]
+
+[node name="EnemyProjectile" type="CharacterBody2D"]

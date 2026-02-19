@@ -1,0 +1,68 @@
+[gd_scene load_steps=10 format=3 uid="uid://ydsi8kbrs1n8"]
+
+[ext_resource type="Texture2D" uid="uid://2rnfi448nl5x" path="res://Assets/Sprites/Player/player_run_strip6.png" id="1_j54ea"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_khsid"]
+atlas = ExtResource("1_j54ea")
+region = Rect2(0, 0, 80, 87)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0hmm"]
+atlas = ExtResource("1_j54ea")
+region = Rect2(80, 0, 80, 87)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgb2s"]
+atlas = ExtResource("1_j54ea")
+region = Rect2(160, 0, 80, 87)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fexwo"]
+atlas = ExtResource("1_j54ea")
+region = Rect2(240, 0, 80, 87)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4qq8"]
+atlas = ExtResource("1_j54ea")
+region = Rect2(320, 0, 80, 87)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5g71"]
+atlas = ExtResource("1_j54ea")
+region = Rect2(400, 0, 80, 87)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y6m4p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_khsid")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0hmm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fgb2s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fexwo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4qq8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5g71")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 13.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uc55g"]
+radius = 17.0
+
+[node name="Player" type="CharacterBody2D"]
+
+[node name="PlayerAnimation" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_y6m4p")
+animation = &"Run"
+frame_progress = 0.600278
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3, 1)
+shape = SubResource("CircleShape2D_uc55g")
