@@ -1,6 +1,12 @@
-[gd_scene load_steps=10 format=3 uid="uid://ydsi8kbrs1n8"]
+[gd_scene load_steps=15 format=3 uid="uid://ydsi8kbrs1n8"]
 
+[ext_resource type="Texture2D" uid="uid://cep5csdfkhaf4" path="res://Assets/Sprites/Player/player_chaingun.png" id="1_hglwl"]
 [ext_resource type="Texture2D" uid="uid://2rnfi448nl5x" path="res://Assets/Sprites/Player/player_run_strip6.png" id="1_j54ea"]
+[ext_resource type="Texture2D" uid="uid://yhijtib38kej" path="res://Assets/Sprites/Player/player_chaingun_shoot_strip2.png" id="3_knf36"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kke50"]
+atlas = ExtResource("1_hglwl")
+region = Rect2(0, 0, 54, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_khsid"]
 atlas = ExtResource("1_j54ea")
@@ -26,8 +32,24 @@ region = Rect2(320, 0, 80, 87)
 atlas = ExtResource("1_j54ea")
 region = Rect2(400, 0, 80, 87)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_25l5s"]
+atlas = ExtResource("3_knf36")
+region = Rect2(0, 0, 53, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cqrf8"]
+atlas = ExtResource("3_knf36")
+region = Rect2(53, 0, 53, 30)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_y6m4p"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kke50")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_khsid")
@@ -50,6 +72,17 @@ animations = [{
 "loop": true,
 "name": &"Run",
 "speed": 13.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25l5s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cqrf8")
+}],
+"loop": true,
+"name": &"Shoot",
+"speed": 20.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_uc55g"]
@@ -60,8 +93,8 @@ radius = 17.0
 [node name="PlayerAnimation" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_y6m4p")
-animation = &"Run"
-frame_progress = 0.600278
+animation = &"Idle"
+frame_progress = 0.481836
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(3, 1)

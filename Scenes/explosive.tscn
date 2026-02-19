@@ -1,3 +1,50 @@
-[gd_scene format=3 uid="uid://bggdnya0f8ktb"]
+[gd_scene load_steps=11 format=3 uid="uid://bggdnya0f8ktb"]
 
-[node name="Explosive" type="CharacterBody2D"]
+[ext_resource type="Texture2D" uid="uid://btp1wehg1k4gi" path="res://Assets/Sprites/Explosion/Sprite_Effects_Explosion_000.png" id="1_j5qno"]
+[ext_resource type="Texture2D" uid="uid://cen17m6pqygje" path="res://Assets/Sprites/Explosion/Sprite_Effects_Explosion_001.png" id="2_kkaqh"]
+[ext_resource type="Texture2D" uid="uid://cg1eprwgciyxv" path="res://Assets/Sprites/Explosion/Sprite_Effects_Explosion_002.png" id="3_y64mt"]
+[ext_resource type="Texture2D" uid="uid://dyfgfnmw8qi6n" path="res://Assets/Sprites/Explosion/Sprite_Effects_Explosion_003.png" id="4_f4upw"]
+[ext_resource type="Texture2D" uid="uid://cnlgokv55f5nq" path="res://Assets/Sprites/Explosion/Sprite_Effects_Explosion_004.png" id="5_cwymg"]
+[ext_resource type="Texture2D" uid="uid://q0t124dwbgxa" path="res://Assets/Sprites/Explosion/Sprite_Effects_Explosion_005.png" id="6_dhrxe"]
+[ext_resource type="Texture2D" uid="uid://crf6d3xqt857o" path="res://Assets/Sprites/Explosion/Sprite_Effects_Explosion_006.png" id="7_efpac"]
+[ext_resource type="Texture2D" uid="uid://ddj0sy70n36tg" path="res://Assets/Sprites/Explosion/Sprite_Effects_Explosion_007.png" id="8_xqwwk"]
+[ext_resource type="Texture2D" uid="uid://b8nerxfr7p85q" path="res://Assets/Sprites/Explosion/Sprite_Effects_Explosion_008.png" id="9_paxwr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3sp5b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_j5qno")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_kkaqh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_y64mt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_f4upw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_cwymg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_dhrxe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_efpac")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_xqwwk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_paxwr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[node name="ExplosiveAnimation" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_3sp5b")
+frame_progress = 0.682993

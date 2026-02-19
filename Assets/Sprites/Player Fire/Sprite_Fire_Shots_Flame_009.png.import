@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bhrmfj4gpsevf"
-path="res://.godot/imported/Sprite_Fire_Shots_Flame_002.png-2297fea1e12335c7f096c6c243976824.ctex"
+uid="uid://cvfo5p30xxt03"
+path="res://.godot/imported/Sprite_Fire_Shots_Flame_009.png-f87ea3ff6d857799b93fe779db4dec2e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Shot/Sprite_Fire_Shots_Flame_002.png"
-dest_files=["res://.godot/imported/Sprite_Fire_Shots_Flame_002.png-2297fea1e12335c7f096c6c243976824.ctex"]
+source_file="res://Assets/Sprites/Player Fire/Sprite_Fire_Shots_Flame_009.png"
+dest_files=["res://.godot/imported/Sprite_Fire_Shots_Flame_009.png-f87ea3ff6d857799b93fe779db4dec2e.ctex"]
 
 [params]
 

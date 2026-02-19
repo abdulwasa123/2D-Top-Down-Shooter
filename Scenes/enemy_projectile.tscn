@@ -1,3 +1,40 @@
-[gd_scene format=3 uid="uid://ctkqffom3a4g6"]
+[gd_scene load_steps=7 format=3 uid="uid://ctkqffom3a4g6"]
+
+[ext_resource type="Texture2D" uid="uid://iykn8bngv4p0" path="res://Assets/Sprites/Enemy Fire/Sprite_Fire_Shots_Impact_B_000.png" id="1_3ihio"]
+[ext_resource type="Texture2D" uid="uid://bgbu0w2xayf2q" path="res://Assets/Sprites/Enemy Fire/Sprite_Fire_Shots_Impact_B_001.png" id="2_orbjh"]
+[ext_resource type="Texture2D" uid="uid://dy74yc5lhyn2t" path="res://Assets/Sprites/Enemy Fire/Sprite_Fire_Shots_Impact_B_002.png" id="3_5twj4"]
+[ext_resource type="Texture2D" uid="uid://cugwpdxpmd4v0" path="res://Assets/Sprites/Enemy Fire/Sprite_Fire_Shots_Impact_B_003.png" id="4_siaq5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7bsxc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_3ihio")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_orbjh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_5twj4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_siaq5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nqxhg"]
+radius = 24.0
+height = 56.0
 
 [node name="EnemyProjectile" type="CharacterBody2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_7bsxc")
+frame_progress = 0.0720335
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -52)
+shape = SubResource("CapsuleShape2D_nqxhg")

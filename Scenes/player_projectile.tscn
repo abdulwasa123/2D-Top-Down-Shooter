@@ -1,3 +1,63 @@
-[gd_scene format=3 uid="uid://b4ktx8rijyxi6"]
+[gd_scene load_steps=13 format=3 uid="uid://b4ktx8rijyxi6"]
+
+[ext_resource type="Texture2D" uid="uid://6eoycw0bvn1c" path="res://Assets/Sprites/Player Fire/Sprite_Fire_Shots_Flame_000.png" id="1_5njec"]
+[ext_resource type="Texture2D" uid="uid://cqcxgrf7nqdi1" path="res://Assets/Sprites/Player Fire/Sprite_Fire_Shots_Flame_001.png" id="2_poa7g"]
+[ext_resource type="Texture2D" uid="uid://bhrmfj4gpsevf" path="res://Assets/Sprites/Player Fire/Sprite_Fire_Shots_Flame_002.png" id="3_4csyi"]
+[ext_resource type="Texture2D" uid="uid://bmil8owa16vaj" path="res://Assets/Sprites/Player Fire/Sprite_Fire_Shots_Flame_003.png" id="4_01uyj"]
+[ext_resource type="Texture2D" uid="uid://busfvjttvrw1r" path="res://Assets/Sprites/Player Fire/Sprite_Fire_Shots_Flame_004.png" id="5_ner41"]
+[ext_resource type="Texture2D" uid="uid://cw2ysuqih0ytu" path="res://Assets/Sprites/Player Fire/Sprite_Fire_Shots_Flame_005.png" id="6_x11jt"]
+[ext_resource type="Texture2D" uid="uid://yoynnxr3jb2i" path="res://Assets/Sprites/Player Fire/Sprite_Fire_Shots_Flame_006.png" id="7_4fr06"]
+[ext_resource type="Texture2D" uid="uid://12l8o6vl3skv" path="res://Assets/Sprites/Player Fire/Sprite_Fire_Shots_Flame_007.png" id="8_vreoc"]
+[ext_resource type="Texture2D" uid="uid://422prktrngap" path="res://Assets/Sprites/Player Fire/Sprite_Fire_Shots_Flame_008.png" id="9_vmxvs"]
+[ext_resource type="Texture2D" uid="uid://cvfo5p30xxt03" path="res://Assets/Sprites/Player Fire/Sprite_Fire_Shots_Flame_009.png" id="10_x5upf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1rdou"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_5njec")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_poa7g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_4csyi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_01uyj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ner41")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_x11jt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_4fr06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_vreoc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_vmxvs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_x5upf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 16.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6l33p"]
+size = Vector2(20, 162)
 
 [node name="PlayerProjectile" type="CharacterBody2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_1rdou")
+frame_progress = 0.319534
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -27)
+shape = SubResource("RectangleShape2D_6l33p")
