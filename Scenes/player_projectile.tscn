@@ -1,6 +1,7 @@
-[gd_scene load_steps=13 format=3 uid="uid://b4ktx8rijyxi6"]
+[gd_scene load_steps=14 format=3 uid="uid://b4ktx8rijyxi6"]
 
 [ext_resource type="Texture2D" uid="uid://6eoycw0bvn1c" path="res://Assets/Sprites/Player Fire/Sprite_Fire_Shots_Flame_000.png" id="1_5njec"]
+[ext_resource type="Script" path="res://Scripts/player_projectile.gd" id="1_gmr0j"]
 [ext_resource type="Texture2D" uid="uid://cqcxgrf7nqdi1" path="res://Assets/Sprites/Player Fire/Sprite_Fire_Shots_Flame_001.png" id="2_poa7g"]
 [ext_resource type="Texture2D" uid="uid://bhrmfj4gpsevf" path="res://Assets/Sprites/Player Fire/Sprite_Fire_Shots_Flame_002.png" id="3_4csyi"]
 [ext_resource type="Texture2D" uid="uid://bmil8owa16vaj" path="res://Assets/Sprites/Player Fire/Sprite_Fire_Shots_Flame_003.png" id="4_01uyj"]
@@ -53,10 +54,12 @@ animations = [{
 size = Vector2(20, 162)
 
 [node name="PlayerProjectile" type="Area2D"]
+script = ExtResource("1_gmr0j")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_1rdou")
-frame_progress = 0.118582
+frame = 4
+frame_progress = 0.375064
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -27)

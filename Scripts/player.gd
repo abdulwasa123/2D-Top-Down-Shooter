@@ -42,11 +42,11 @@ func shoot():
 	var bullet = projectile_scene.instantiate()
 	bullet.global_position = mouth.global_position
 	
-	# Calculate aim
-	var aim = (player_ref.global_position - global_position).normalized()
-	
-	if "direction" in bullet:
-		bullet.direction = aim
-		
-	get_parent().add_child(bullet)
+	## Calculate aim
+	#var aim = (player_ref.global_position - global_position).normalized()
+	#
+	#if "direction" in bullet:
+		#bullet.direction = aim
+		#
+	#get_parent().add_child(bullet)
 	shoot_timer.start(1.5)
