@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://4550eojwsoxo"
-path="res://.godot/imported/player_walk_strip6.png-432a17dfc2133869ecd34ca83ef34479.ctex"
+uid="uid://djw8776ywqoau"
+path="res://.godot/imported/Sprite_Effects_Exhaust_01_000.png-8a4a5009166f15de550249779da42258.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Player/player_walk_strip6.png"
-dest_files=["res://.godot/imported/player_walk_strip6.png-432a17dfc2133869ecd34ca83ef34479.ctex"]
+source_file="res://Assets/Sprites/Enemy/Sprite_Effects_Exhaust_01_000.png"
+dest_files=["res://.godot/imported/Sprite_Effects_Exhaust_01_000.png-8a4a5009166f15de550249779da42258.ctex"]
 
 [params]
 

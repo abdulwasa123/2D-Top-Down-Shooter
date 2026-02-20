@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://sujk3jhc1ejp"
-path="res://.godot/imported/Gun_07_A.png-8d1e9eee466bddf2472a9195f5bcec13.ctex"
+uid="uid://bxlsgkwbow7f2"
+path="res://.godot/imported/Gun_07.png-5e0d0fdd03effda4be6f94d5ec37a53c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Weapon_Color_A/Gun_07_A.png"
-dest_files=["res://.godot/imported/Gun_07_A.png-8d1e9eee466bddf2472a9195f5bcec13.ctex"]
+source_file="res://Assets/Sprites/Enemy/Gun_07.png"
+dest_files=["res://.godot/imported/Gun_07.png-5e0d0fdd03effda4be6f94d5ec37a53c.ctex"]
 
 [params]
 

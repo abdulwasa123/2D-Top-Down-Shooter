@@ -47,4 +47,4 @@ animations = [{
 
 [node name="ExplosiveAnimation" type="AnimatedSprite2D"]
 sprite_frames = SubResource("SpriteFrames_3sp5b")
-frame_progress = 0.682993
+frame_progress = 0.748318

@@ -52,11 +52,11 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6l33p"]
 size = Vector2(20, 162)
 
-[node name="PlayerProjectile" type="CharacterBody2D"]
+[node name="PlayerProjectile" type="Area2D"]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_1rdou")
-frame_progress = 0.319534
+frame_progress = 0.118582
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -27)

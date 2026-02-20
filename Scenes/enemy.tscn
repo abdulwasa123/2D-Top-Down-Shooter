@@ -1,7 +1,27 @@
-[gd_scene load_steps=4 format=3 uid="uid://bfu35nxnv1ms6"]
+[gd_scene load_steps=8 format=3 uid="uid://bfu35nxnv1ms6"]
 
-[ext_resource type="Texture2D" uid="uid://xj84glea760b" path="res://Assets/Sprites/Hulls_Color_A/Hull_08.png" id="1_0rq4o"]
-[ext_resource type="Texture2D" uid="uid://bxlsgkwbow7f2" path="res://Assets/Sprites/Weapon_Color_A/Gun_07.png" id="2_667oh"]
+[ext_resource type="Texture2D" uid="uid://xj84glea760b" path="res://Assets/Sprites/Enemy/Hull_08.png" id="1_0rq4o"]
+[ext_resource type="Texture2D" uid="uid://bxlsgkwbow7f2" path="res://Assets/Sprites/Enemy/Gun_07.png" id="2_667oh"]
+[ext_resource type="Texture2D" uid="uid://djw8776ywqoau" path="res://Assets/Sprites/Enemy/Sprite_Effects_Exhaust_01_000.png" id="3_jgjvx"]
+[ext_resource type="Texture2D" uid="uid://1hivq0hy82jg" path="res://Assets/Sprites/Enemy/Sprite_Effects_Exhaust_01_001.png" id="4_iv3pf"]
+[ext_resource type="Texture2D" uid="uid://du13ggikpurye" path="res://Assets/Sprites/Enemy/Sprite_Effects_Exhaust_01_002.png" id="5_3v18i"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_drkte"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_jgjvx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_iv3pf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_3v18i")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2ckjp"]
 radius = 50.5
@@ -15,6 +35,11 @@ texture = ExtResource("1_0rq4o")
 [node name="Gun" type="Sprite2D" parent="Body"]
 position = Vector2(1, -40)
 texture = ExtResource("2_667oh")
+
+[node name="ExhaustAnimation" type="AnimatedSprite2D" parent="Body"]
+position = Vector2(3, 125)
+sprite_frames = SubResource("SpriteFrames_drkte")
+frame_progress = 0.345934
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-0.5, 2)

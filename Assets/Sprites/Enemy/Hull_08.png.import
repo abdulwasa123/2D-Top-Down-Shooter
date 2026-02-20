@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2v6xmnl0yy02"
-path="res://.godot/imported/Gun_01.png-fc6d9cc9cf6a42ffa7b0221e36f518fa.ctex"
+uid="uid://xj84glea760b"
+path="res://.godot/imported/Hull_08.png-edd7b91413492182355ec93f2125f37c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Weapon_Color_A/Gun_01.png"
-dest_files=["res://.godot/imported/Gun_01.png-fc6d9cc9cf6a42ffa7b0221e36f518fa.ctex"]
+source_file="res://Assets/Sprites/Enemy/Hull_08.png"
+dest_files=["res://.godot/imported/Hull_08.png-edd7b91413492182355ec93f2125f37c.ctex"]
 
 [params]
 
