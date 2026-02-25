@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2kae0u7sh43g"
-path="res://.godot/imported/Tileset with cell size 256x256.png-65eea30112f181c62cce8636fdc54435.ctex"
+uid="uid://cb0k6y8a8tnj8"
+path="res://.godot/imported/background.png-07bf9a98f54331c7fb76b682c154dcc9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Tileset with cell size 256x256.png"
-dest_files=["res://.godot/imported/Tileset with cell size 256x256.png-65eea30112f181c62cce8636fdc54435.ctex"]
+source_file="res://Assets/Sprites/background.png"
+dest_files=["res://.godot/imported/background.png-07bf9a98f54331c7fb76b682c154dcc9.ctex"]
 
 [params]
 

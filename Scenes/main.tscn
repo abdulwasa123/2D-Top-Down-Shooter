@@ -1,9 +1,61 @@
-[gd_scene load_steps=2 format=3 uid="uid://b6e35a6bv6roe"]
+[gd_scene load_steps=8 format=3 uid="uid://b6e35a6bv6roe"]
 
+[ext_resource type="Texture2D" uid="uid://cb0k6y8a8tnj8" path="res://Assets/Sprites/background.png" id="1_chr7q"]
 [ext_resource type="PackedScene" uid="uid://ydsi8kbrs1n8" path="res://Scenes/player.tscn" id="1_k87dy"]
+[ext_resource type="PackedScene" uid="uid://bfu35nxnv1ms6" path="res://Scenes/enemy.tscn" id="3_tusvg"]
+[ext_resource type="PackedScene" uid="uid://bggdnya0f8ktb" path="res://Scenes/explosive.tscn" id="4_ifb2l"]
+[ext_resource type="PackedScene" uid="uid://bajk815c6lajn" path="res://Scenes/UI.tscn" id="5_0sh6i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l1dih"]
+size = Vector2(14, 1022)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kegh4"]
+size = Vector2(2812, 13)
 
 [node name="Main" type="Node2D"]
 
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(2500, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+position = Vector2(636, 316)
+texture = ExtResource("1_chr7q")
+
+[node name="Sprite2D2" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+position = Vector2(636, -1212)
+texture = ExtResource("1_chr7q")
+
 [node name="Player" parent="." instance=ExtResource("1_k87dy")]
-position = Vector2(84, 63)
+position = Vector2(102, 85)
 scale = Vector2(2, 2)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+zoom = Vector2(0.7, 0.7)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(5, 142)
+shape = SubResource("RectangleShape2D_l1dih")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(1409, -361)
+shape = SubResource("RectangleShape2D_kegh4")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(1409, 647)
+shape = SubResource("RectangleShape2D_kegh4")
+
+[node name="Enemy" parent="." instance=ExtResource("3_tusvg")]
+position = Vector2(1078, 260)
+
+[node name="ExplosiveAnimation" parent="." instance=ExtResource("4_ifb2l")]
+position = Vector2(1076, 254)
+
+[node name="UI" parent="." instance=ExtResource("5_0sh6i")]
+scale = Vector2(1.5, 1.5)
+transform = Transform2D(1.5, 0, 0, 1.5, 0, 0)

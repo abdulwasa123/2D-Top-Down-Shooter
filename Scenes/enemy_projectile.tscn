@@ -29,11 +29,11 @@ animations = [{
 radius = 24.0
 height = 56.0
 
-[node name="EnemyProjectile" type="CharacterBody2D"]
+[node name="EnemyProjectile" type="Area2D"]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_7bsxc")
-frame_progress = 0.267607
+frame_progress = 0.0734471
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -52)

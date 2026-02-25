@@ -51,16 +51,19 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6l33p"]
-size = Vector2(20, 162)
+size = Vector2(198, 18)
 
-[node name="PlayerProjectile" type="Area2D"]
+[node name="PlayerProjectile" type="Area2D" groups=["PlayerProjectile"]]
 script = ExtResource("1_gmr0j")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(121, 0)
+rotation = 1.5708
 sprite_frames = SubResource("SpriteFrames_1rdou")
-frame = 4
-frame_progress = 0.375064
+frame_progress = 0.838389
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -27)
+position = Vector2(134, -1)
 shape = SubResource("RectangleShape2D_6l33p")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

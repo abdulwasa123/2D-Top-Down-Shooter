@@ -40,11 +40,13 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("9_paxwr")
 }],
-"loop": true,
+"loop": false,
 "name": &"default",
 "speed": 7.0
 }]
 
-[node name="ExplosiveAnimation" type="AnimatedSprite2D"]
+[node name="ExplosiveAnimation" type="AnimatedSprite2D" groups=["explosive_animation"]]
+visible = false
 sprite_frames = SubResource("SpriteFrames_3sp5b")
-frame_progress = 0.748318
+frame = 8
+frame_progress = 1.0

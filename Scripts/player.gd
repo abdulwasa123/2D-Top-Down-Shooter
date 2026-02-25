@@ -3,7 +3,6 @@ extends CharacterBody2D
 @export var speed = 300
 @export var projectile_scene: PackedScene
 
-@onready var shoot_timer = $ShootTimer
 @onready var mouth = $GunMarker
 
 # Called when the node enters the scene tree for the first time.
@@ -24,7 +23,7 @@ func get_input():
 	else:
 		$PlayerAnimation.play("Idle")
 	
-	var left_click = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	var left_click = Input.is_action_just_pressed("left_click")
 	
 	if left_click:
 		shoot()
@@ -34,19 +33,18 @@ func get_input():
 func _physics_process(delta):
 	get_input()
 	move_and_slide()
-
+	
 func shoot():
 	if projectile_scene == null:
 		return
-		
+
 	var bullet = projectile_scene.instantiate()
 	bullet.global_position = mouth.global_position
 	
-	## Calculate aim
-	#var aim = (player_ref.global_position - global_position).normalized()
-	#
-	#if "direction" in bullet:
-		#bullet.direction = aim
-		#
-	#get_parent().add_child(bullet)
-	shoot_timer.start(1.5)
+	# Calculate the direction from the players center to the mouse cursor
+	bullet.direction = (get_global_mouse_position() - global_position).normalized()
+	
+	# Rotate the bullet to match the angle of the direction vector
+	bullet.rotation = bullet.direction.angle()
+	
+	get_parent().add_child(bullet)

@@ -1,8 +1,9 @@
-[gd_scene load_steps=16 format=3 uid="uid://ydsi8kbrs1n8"]
+[gd_scene load_steps=17 format=3 uid="uid://ydsi8kbrs1n8"]
 
 [ext_resource type="Texture2D" uid="uid://cep5csdfkhaf4" path="res://Assets/Sprites/Player/player_chaingun.png" id="1_hglwl"]
 [ext_resource type="Texture2D" uid="uid://2rnfi448nl5x" path="res://Assets/Sprites/Player/player_run_strip6.png" id="1_j54ea"]
 [ext_resource type="Script" path="res://Scripts/player.gd" id="1_y0q0y"]
+[ext_resource type="PackedScene" uid="uid://b4ktx8rijyxi6" path="res://Scenes/player_projectile.tscn" id="2_mksuv"]
 [ext_resource type="Texture2D" uid="uid://yhijtib38kej" path="res://Assets/Sprites/Player/player_chaingun_shoot_strip2.png" id="3_knf36"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kke50"]
@@ -91,18 +92,16 @@ radius = 17.0
 
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_y0q0y")
-speed = null
+projectile_scene = ExtResource("2_mksuv")
 
 [node name="PlayerAnimation" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_y6m4p")
-animation = &"Shoot"
+animation = &"Idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(3, 1)
 shape = SubResource("CircleShape2D_uc55g")
 
-[node name="ShootTimer" type="Timer" parent="."]
-
-[node name="GunMarker" type="Marker2D" parent="."]
-position = Vector2(26, 3)
+[node name="GunMarker" type="Marker2D" parent="." groups=["Marker"]]
+position = Vector2(35, 2.3)

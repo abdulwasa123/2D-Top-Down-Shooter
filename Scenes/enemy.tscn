@@ -1,6 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://bfu35nxnv1ms6"]
+[gd_scene load_steps=10 format=3 uid="uid://bfu35nxnv1ms6"]
 
 [ext_resource type="Texture2D" uid="uid://xj84glea760b" path="res://Assets/Sprites/Enemy/Hull_08.png" id="1_0rq4o"]
+[ext_resource type="Script" path="res://Scripts/enemy.gd" id="1_pqe27"]
 [ext_resource type="Texture2D" uid="uid://bxlsgkwbow7f2" path="res://Assets/Sprites/Enemy/Gun_07.png" id="2_667oh"]
 [ext_resource type="Texture2D" uid="uid://djw8776ywqoau" path="res://Assets/Sprites/Enemy/Sprite_Effects_Exhaust_01_000.png" id="3_jgjvx"]
 [ext_resource type="Texture2D" uid="uid://1hivq0hy82jg" path="res://Assets/Sprites/Enemy/Sprite_Effects_Exhaust_01_001.png" id="4_iv3pf"]
@@ -27,7 +28,11 @@ animations = [{
 radius = 50.5
 height = 206.0
 
-[node name="Enemy" type="CharacterBody2D"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_hgene"]
+radius = 311.04
+
+[node name="Enemy" type="CharacterBody2D" groups=["Enemy"]]
+script = ExtResource("1_pqe27")
 
 [node name="Body" type="Sprite2D" parent="."]
 texture = ExtResource("1_0rq4o")
@@ -41,6 +46,20 @@ position = Vector2(3, 125)
 sprite_frames = SubResource("SpriteFrames_drkte")
 frame_progress = 0.345934
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="HitArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea"]
 position = Vector2(-0.5, 2)
 shape = SubResource("CapsuleShape2D_2ckjp")
+
+[node name="DetectArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectArea"]
+shape = SubResource("CircleShape2D_hgene")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(-0.5, 2)
+shape = SubResource("CapsuleShape2D_2ckjp")
+
+[connection signal="body_entered" from="HitArea" to="." method="_on_hit_area_body_entered"]
