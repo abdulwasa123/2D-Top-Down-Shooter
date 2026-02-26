@@ -1,20 +1,23 @@
 extends Area2D
 
-var speed = 400
+var speed = 600
 var direction = Vector2.ZERO
 
 func _ready():
-	$AnimatedSprite2D.play("default")
+	print("3. Bullet has entered the game world!")
+	if has_node("EnemyProjectileAnimatedSprite"):
+		$EnemyProjectileAnimatedSprite.play("default")
 	
 func _physics_process(delta):
 	position += direction * speed * delta
 
 func _on_body_entered(body):
-	if body.has_method("Die"):
-		body.Die(1)
-		get_tree().get_first_node_in_group("HitAnimation").play("default")
+	print("4. Bullet just collided with: ", body.name) # Tells us what it hit!
+	# 1. Did we hit the player?
+	if body.has_method("kill_player"):
+		body.kill_player(1)
 		queue_free()
 	
-	# If we hit a Wall or Floor (and it's not the Player who shot us)
-	elif body.name != "Player": 
-		queue_free() # Delete the bullet
+	# 2. If we hit a wall/floor (and the body is NOT an enemy)
+	elif not body.has_method("Die"): 
+		queue_free()

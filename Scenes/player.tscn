@@ -1,10 +1,13 @@
-[gd_scene load_steps=17 format=3 uid="uid://ydsi8kbrs1n8"]
+[gd_scene load_steps=24 format=3 uid="uid://ydsi8kbrs1n8"]
 
 [ext_resource type="Texture2D" uid="uid://cep5csdfkhaf4" path="res://Assets/Sprites/Player/player_chaingun.png" id="1_hglwl"]
 [ext_resource type="Texture2D" uid="uid://2rnfi448nl5x" path="res://Assets/Sprites/Player/player_run_strip6.png" id="1_j54ea"]
 [ext_resource type="Script" path="res://Scripts/player.gd" id="1_y0q0y"]
 [ext_resource type="PackedScene" uid="uid://b4ktx8rijyxi6" path="res://Scenes/player_projectile.tscn" id="2_mksuv"]
+[ext_resource type="Texture2D" uid="uid://c37i8wnfpq0rd" path="res://Assets/Sprites/Enemy/nothing.png" id="3_554lc"]
 [ext_resource type="Texture2D" uid="uid://yhijtib38kej" path="res://Assets/Sprites/Player/player_chaingun_shoot_strip2.png" id="3_knf36"]
+[ext_resource type="Texture2D" uid="uid://bqagmdg7x01j1" path="res://Assets/Sprites/Player/player_HIT.png" id="4_pggn1"]
+[ext_resource type="Texture2D" uid="uid://da2wtqvilxecl" path="res://Assets/Sprites/Player/BLOOD.png" id="8_l42vd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kke50"]
 atlas = ExtResource("1_hglwl")
@@ -44,6 +47,20 @@ region = Rect2(53, 0, 53, 30)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_y6m4p"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_554lc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_pggn1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_554lc")
+}],
+"loop": false,
+"name": &"Hit",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_kke50")
@@ -90,6 +107,35 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_uc55g"]
 radius = 17.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_1wjbr"]
+atlas = ExtResource("8_l42vd")
+region = Rect2(0, 0, 60, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqufu"]
+atlas = ExtResource("8_l42vd")
+region = Rect2(60, 0, 60, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwcwf"]
+atlas = ExtResource("8_l42vd")
+region = Rect2(120, 0, 60, 59)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qv5jy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1wjbr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqufu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vwcwf")
+}],
+"loop": false,
+"name": &"default",
+"speed": 3.0
+}]
+
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_y0q0y")
 projectile_scene = ExtResource("2_mksuv")
@@ -97,7 +143,7 @@ projectile_scene = ExtResource("2_mksuv")
 [node name="PlayerAnimation" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_y6m4p")
-animation = &"Run"
+animation = &"Idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(3, 1)
@@ -105,3 +151,9 @@ shape = SubResource("CircleShape2D_uc55g")
 
 [node name="GunMarker" type="Marker2D" parent="." groups=["Marker"]]
 position = Vector2(35, 2.3)
+
+[node name="BloodAnimation" type="AnimatedSprite2D" parent="."]
+visible = false
+sprite_frames = SubResource("SpriteFrames_qv5jy")
+frame = 2
+frame_progress = 1.0

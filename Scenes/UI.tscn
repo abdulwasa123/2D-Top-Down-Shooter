@@ -21,3 +21,13 @@ offset_top = 26.0
 offset_right = -0.144001
 offset_bottom = -0.248005
 text = "KILLS: "
+
+[node name="Time" type="Label" parent="."]
+anchors_preset = -1
+anchor_right = 0.048
+anchor_bottom = 0.11
+offset_left = 4.0
+offset_top = 49.0
+offset_right = -0.296001
+offset_bottom = 0.719994
+text = "TIME : "
