@@ -97,7 +97,7 @@ projectile_scene = ExtResource("2_mksuv")
 [node name="PlayerAnimation" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_y6m4p")
-animation = &"Idle"
+animation = &"Run"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(3, 1)

@@ -1,6 +1,9 @@
-[gd_scene format=3 uid="uid://bajk815c6lajn"]
+[gd_scene load_steps=2 format=3 uid="uid://bajk815c6lajn"]
+
+[ext_resource type="Script" path="res://Scripts/UI.gd" id="1_cp0mr"]
 
 [node name="UI" type="CanvasLayer"]
+script = ExtResource("1_cp0mr")
 
 [node name="Lives" type="Label" parent="."]
 offset_left = 4.0
@@ -9,7 +12,7 @@ offset_right = 53.0
 offset_bottom = 26.0
 text = "LIFES: "
 
-[node name="Kills" type="Label" parent="."]
+[node name="Kills" type="Label" parent="." groups=["Kills"]]
 anchors_preset = -1
 anchor_right = 0.047
 anchor_bottom = 0.076

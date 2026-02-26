@@ -1,5 +1,5 @@
 extends Node
 
-var killCount
+var killCount = 0
 var PlayerLives = 5
-var EnemyHealth = 10
+var EnemyHealth = 4
