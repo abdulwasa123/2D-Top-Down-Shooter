@@ -54,6 +54,8 @@ animations = [{
 size = Vector2(198, 18)
 
 [node name="PlayerProjectile" type="Area2D" groups=["PlayerProjectile"]]
+collision_layer = 4
+collision_mask = 18
 script = ExtResource("1_gmr0j")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

@@ -32,9 +32,6 @@ animations = [{
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("7_p6bsy")
-}, {
-"duration": 1.0,
 "texture": ExtResource("7_8y18v")
 }, {
 "duration": 1.0,
@@ -54,6 +51,8 @@ radius = 389.032
 
 [node name="Enemy" type="CharacterBody2D" groups=["Enemy"]]
 rotation = -1.5708
+collision_layer = 2
+collision_mask = 22
 script = ExtResource("1_pqe27")
 enemy_projectile_scene = ExtResource("2_r25p0")
 
@@ -75,7 +74,7 @@ frame_progress = 0.345934
 
 [node name="HitAnimation" type="AnimatedSprite2D" parent="Body" groups=["HitAnimation"]]
 sprite_frames = SubResource("SpriteFrames_2yhtv")
-frame = 2
+frame = 1
 frame_progress = 1.0
 
 [node name="Burnt" type="Sprite2D" parent="."]

@@ -48,51 +48,55 @@ scale = Vector2(2, 2)
 [node name="Camera2D" type="Camera2D" parent="Player"]
 zoom = Vector2(0.7, 0.7)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
+[node name="Wall" type="StaticBody2D" parent="."]
+collision_layer = 16
+collision_mask = 15
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall"]
 position = Vector2(5, 142)
 shape = SubResource("RectangleShape2D_l1dih")
 
-[node name="ColorRect" type="ColorRect" parent="StaticBody2D/CollisionShape2D"]
+[node name="ColorRect" type="ColorRect" parent="Wall/CollisionShape2D"]
 offset_left = -8.0
 offset_top = -596.0
 offset_right = 8.0
 offset_bottom = 518.0
 color = Color(0.0235294, 0.0352941, 0.054902, 1)
 
-[node name="ColorRect2" type="ColorRect" parent="StaticBody2D/CollisionShape2D"]
+[node name="ColorRect2" type="ColorRect" parent="Wall/CollisionShape2D"]
 offset_left = -16.0
 offset_top = -596.0
 offset_right = -1.0
 offset_bottom = 518.0
 color = Color(0.113725, 0.141176, 0.184314, 1)
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Wall"]
 position = Vector2(2805, 142)
 shape = SubResource("RectangleShape2D_l1dih")
 
-[node name="ColorRect" type="ColorRect" parent="StaticBody2D/CollisionShape2D2"]
+[node name="ColorRect" type="ColorRect" parent="Wall/CollisionShape2D2"]
 offset_left = -8.0
 offset_top = -586.0
 offset_right = 7.0
 offset_bottom = 518.0
 color = Color(0.0235294, 0.0352941, 0.054902, 1)
 
-[node name="ColorRect2" type="ColorRect" parent="StaticBody2D/CollisionShape2D2"]
+[node name="ColorRect2" type="ColorRect" parent="Wall/CollisionShape2D2"]
 offset_left = -16.0
 offset_top = -595.0
 offset_right = -1.0
 offset_bottom = 518.0
 color = Color(0.113725, 0.141176, 0.184314, 1)
 
-[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+[node name="Wall2" type="StaticBody2D" parent="."]
+collision_layer = 16
+collision_mask = 15
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall2"]
 position = Vector2(1409, -441)
 shape = SubResource("RectangleShape2D_kegh4")
 
-[node name="ColorRect" type="ColorRect" parent="StaticBody2D2/CollisionShape2D"]
+[node name="ColorRect" type="ColorRect" parent="Wall2/CollisionShape2D"]
 offset_left = -1411.0
 offset_top = -8.0
 offset_right = 1406.0
@@ -100,24 +104,24 @@ offset_bottom = 7.0
 color = Color(0.0235294, 0.0352941, 0.054902, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="ColorRect2" type="ColorRect" parent="StaticBody2D2/CollisionShape2D"]
+[node name="ColorRect2" type="ColorRect" parent="Wall2/CollisionShape2D"]
 offset_left = -1411.0
 offset_top = -16.0
 offset_right = 1406.0
 offset_bottom = -1.0
 color = Color(0.112314, 0.142807, 0.185712, 1)
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D2"]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Wall2"]
 position = Vector2(1409, 647)
 shape = SubResource("RectangleShape2D_kegh4")
 
-[node name="ColorRect3" type="ColorRect" parent="StaticBody2D2/CollisionShape2D2"]
+[node name="ColorRect3" type="ColorRect" parent="Wall2/CollisionShape2D2"]
 offset_left = -1411.0
 offset_right = 1406.0
 offset_bottom = 15.0
 color = Color(0.0235294, 0.0352941, 0.054902, 1)
 
-[node name="ColorRect4" type="ColorRect" parent="StaticBody2D2/CollisionShape2D2"]
+[node name="ColorRect4" type="ColorRect" parent="Wall2/CollisionShape2D2"]
 offset_left = -1411.0
 offset_top = -8.0
 offset_right = 1406.0

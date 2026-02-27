@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://bcypax74e0p33"]
+
+[ext_resource type="Script" path="res://Scripts/EnemySpawner.gd" id="1_ugxyo"]
+
+[node name="EnemySpawner" type="Node2D"]
+script = ExtResource("1_ugxyo")
+
+[node name="SpawnTimer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="SpawnPoints"]
+
+[node name="Marker2D2" type="Marker2D" parent="SpawnPoints"]
+
+[node name="Marker2D3" type="Marker2D" parent="SpawnPoints"]
+
+[node name="Marker2D4" type="Marker2D" parent="SpawnPoints"]

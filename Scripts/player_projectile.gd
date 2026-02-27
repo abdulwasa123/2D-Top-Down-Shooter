@@ -9,13 +9,11 @@ func _ready():
 func _physics_process(delta):
 	position += direction * speed * delta
 
-
 func _on_body_entered(body):
 	if body.has_method("Die"):
 		body.Die(1)
-		get_tree().get_first_node_in_group("HitAnimation").play("default")
 		queue_free()
 	
-	# If we hit a Wall or Floor (and it's not the Player who shot us)
-	elif body.name != "Player": 
+	# If we hit a Wall (we hit something that is not the enemy)
+	elif body.name != "Enemy":
 		queue_free() # Delete the bullet
