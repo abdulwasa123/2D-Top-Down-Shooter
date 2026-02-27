@@ -12,7 +12,7 @@ offset_right = 53.0
 offset_bottom = 26.0
 text = "LIFES: "
 
-[node name="Kills" type="Label" parent="." groups=["Kills"]]
+[node name="Kills" type="Label" parent="."]
 anchors_preset = -1
 anchor_right = 0.047
 anchor_bottom = 0.076
@@ -20,7 +20,7 @@ offset_left = 4.0
 offset_top = 26.0
 offset_right = -0.144001
 offset_bottom = -0.248005
-text = "KILLS: "
+text = "KILLS: 0"
 
 [node name="Time" type="Label" parent="."]
 anchors_preset = -1

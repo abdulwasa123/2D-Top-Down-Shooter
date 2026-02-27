@@ -1,16 +1,30 @@
-[gd_scene load_steps=8 format=3 uid="uid://b6e35a6bv6roe"]
+[gd_scene load_steps=12 format=3 uid="uid://b6e35a6bv6roe"]
 
 [ext_resource type="Texture2D" uid="uid://cb0k6y8a8tnj8" path="res://Assets/Sprites/background.png" id="1_chr7q"]
 [ext_resource type="PackedScene" uid="uid://ydsi8kbrs1n8" path="res://Scenes/player.tscn" id="1_k87dy"]
 [ext_resource type="PackedScene" uid="uid://bfu35nxnv1ms6" path="res://Scenes/enemy.tscn" id="3_tusvg"]
 [ext_resource type="PackedScene" uid="uid://bggdnya0f8ktb" path="res://Scenes/explosive.tscn" id="4_ifb2l"]
 [ext_resource type="PackedScene" uid="uid://bajk815c6lajn" path="res://Scenes/UI.tscn" id="5_0sh6i"]
+[ext_resource type="Script" path="res://Scripts/UI.gd" id="6_ahqfi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l1dih"]
 size = Vector2(14, 1022)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kegh4"]
 size = Vector2(2812, 13)
+
+[sub_resource type="LabelSettings" id="LabelSettings_68wnc"]
+font_size = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6qu81"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slepb"]
+bg_color = Color(0, 0, 0, 0.411765)
 
 [node name="Main" type="Node2D"]
 
@@ -116,6 +130,103 @@ position = Vector2(1078, 260)
 [node name="ExplosiveAnimation" parent="Enemy" instance=ExtResource("4_ifb2l")]
 position = Vector2(-2, -6)
 
+[node name="Enemy2" parent="." instance=ExtResource("3_tusvg")]
+position = Vector2(1934, 260)
+
+[node name="ExplosiveAnimation" parent="Enemy2" instance=ExtResource("4_ifb2l")]
+position = Vector2(-2, -6)
+
+[node name="Enemy3" parent="." instance=ExtResource("3_tusvg")]
+position = Vector2(2590, -180)
+
+[node name="ExplosiveAnimation" parent="Enemy3" instance=ExtResource("4_ifb2l")]
+position = Vector2(-2, -6)
+
+[node name="Enemy4" parent="." instance=ExtResource("3_tusvg")]
+position = Vector2(1854, -228)
+
+[node name="ExplosiveAnimation" parent="Enemy4" instance=ExtResource("4_ifb2l")]
+position = Vector2(-2, -6)
+
+[node name="Enemy5" parent="." instance=ExtResource("3_tusvg")]
+position = Vector2(766, -228)
+
+[node name="ExplosiveAnimation" parent="Enemy5" instance=ExtResource("4_ifb2l")]
+position = Vector2(-2, -6)
+
 [node name="UI" parent="." instance=ExtResource("5_0sh6i")]
 scale = Vector2(1.5, 1.5)
 transform = Transform2D(1.5, 0, 0, 1.5, 0, 0)
+
+[node name="GameOverScreen" type="CanvasLayer" parent="." groups=["GameOverScreen"]]
+visible = false
+script = ExtResource("6_ahqfi")
+
+[node name="ColorRect" type="ColorRect" parent="GameOverScreen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.501961)
+
+[node name="Lives" type="Label" parent="GameOverScreen"]
+visible = false
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 53.0
+offset_bottom = 26.0
+text = "LIFES: "
+
+[node name="Kills" type="Label" parent="GameOverScreen"]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.426
+anchor_right = 0.5
+anchor_bottom = 0.426
+offset_left = -264.0
+offset_top = -42.548
+offset_right = -80.0
+offset_bottom = 26.452
+grow_horizontal = 2
+grow_vertical = 2
+text = "KILLS: 0"
+label_settings = SubResource("LabelSettings_68wnc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Time" type="Label" parent="GameOverScreen"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 41.5
+offset_top = -90.5
+offset_right = 198.5
+offset_bottom = -21.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "TIME : "
+label_settings = SubResource("LabelSettings_68wnc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="GameOverScreen"]
+process_mode = 2
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.642
+anchor_right = 0.5
+anchor_bottom = 0.642
+offset_left = -82.0
+offset_top = -42.016
+offset_right = 98.0
+offset_bottom = 23.984
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_6qu81")
+theme_override_styles/hover = SubResource("StyleBoxFlat_slepb")
+text = "RETRY"
+
+[connection signal="pressed" from="GameOverScreen/Button" to="Player" method="_on_button_pressed"]

@@ -108,7 +108,6 @@ extends CharacterBody2D
 
 @onready var gun_marker = $Body/Gun/Marker2D
 @onready var shoot_timer = $Timer
-@onready var body = $Body
 
 var player_ref = null
 var current_health = 0
@@ -160,7 +159,7 @@ func shoot():
 		return
 		
 	can_shoot = false 
-	shoot_timer.start(1)
+	shoot_timer.start(2)
 		
 	var bullet = enemy_projectile_scene.instantiate()
 	print("SUCCESS: Bullet instantiated!")
@@ -211,9 +210,6 @@ func Die(damage_amount):
 
 func updatePlayerKillCount():
 	Global.killCount += 1
-	var kills_label = get_tree().get_first_node_in_group("Kills")
-	if kills_label:
-		kills_label.text = "KILLS: " + str(Global.killCount)
 
 func _on_detect_area_body_entered(body):
 	print("Something entered the area: ", body.name) # Tells us what crossed the boundary

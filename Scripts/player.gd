@@ -4,7 +4,6 @@ extends CharacterBody2D
 @export var projectile_scene: PackedScene
 
 @onready var mouth = $GunMarker
-@onready var player = $"."
 
 var is_hurt = false
 # Called when the node enters the scene tree for the first time.
@@ -62,6 +61,7 @@ func kill_player(damage_amount):
 		$BloodAnimation.play("default")
 		await $BloodAnimation.animation_finished
 		get_tree().paused = true
+		get_tree().get_first_node_in_group("GameOverScreen").visible = true
 	else:
 		start_hurt_sequence()
 
@@ -75,3 +75,8 @@ func start_hurt_sequence():
 	
 	# Now that it's done, let the player move again
 	is_hurt = false
+
+func _on_button_pressed():
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+	
