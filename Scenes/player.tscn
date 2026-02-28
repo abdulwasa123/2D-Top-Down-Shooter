@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://ydsi8kbrs1n8"]
+[gd_scene load_steps=25 format=3 uid="uid://ydsi8kbrs1n8"]
 
 [ext_resource type="Texture2D" uid="uid://cep5csdfkhaf4" path="res://Assets/Sprites/Player/player_chaingun.png" id="1_hglwl"]
 [ext_resource type="Texture2D" uid="uid://2rnfi448nl5x" path="res://Assets/Sprites/Player/player_run_strip6.png" id="1_j54ea"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://yhijtib38kej" path="res://Assets/Sprites/Player/player_chaingun_shoot_strip2.png" id="3_knf36"]
 [ext_resource type="Texture2D" uid="uid://bqagmdg7x01j1" path="res://Assets/Sprites/Player/player_HIT.png" id="4_pggn1"]
 [ext_resource type="Texture2D" uid="uid://da2wtqvilxecl" path="res://Assets/Sprites/Player/BLOOD.png" id="8_l42vd"]
+[ext_resource type="AudioStream" uid="uid://1wvlqyrsgn5r" path="res://Assets/Sounds Effects/flamethrower-sound.mp3" id="9_hkeci"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kke50"]
 atlas = ExtResource("1_hglwl")
@@ -158,3 +159,6 @@ visible = false
 sprite_frames = SubResource("SpriteFrames_qv5jy")
 frame = 2
 frame_progress = 1.0
+
+[node name="ShootSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_hkeci")

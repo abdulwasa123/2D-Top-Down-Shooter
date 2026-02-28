@@ -33,9 +33,10 @@ func get_input():
 		if left_click:
 			shoot()
 			$PlayerAnimation.play("Shoot")
+			$ShootSound.play()
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _physics_process(delta):
+func _physics_process(_delta):
 	get_input()
 	move_and_slide()
 	

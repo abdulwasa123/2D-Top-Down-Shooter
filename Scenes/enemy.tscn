@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://bfu35nxnv1ms6"]
+[gd_scene load_steps=16 format=3 uid="uid://bfu35nxnv1ms6"]
 
 [ext_resource type="Texture2D" uid="uid://xj84glea760b" path="res://Assets/Sprites/Enemy/Hull_08.png" id="1_0rq4o"]
 [ext_resource type="Script" path="res://Scripts/enemy.gd" id="1_pqe27"]
@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cels0kb36hi4v" path="res://Assets/Sprites/Enemy/Hull_08 HIT.png" id="7_8y18v"]
 [ext_resource type="Texture2D" uid="uid://c37i8wnfpq0rd" path="res://Assets/Sprites/Enemy/nothing.png" id="7_p6bsy"]
 [ext_resource type="Texture2D" uid="uid://c4dug3dnrul2g" path="res://Assets/Sprites/Enemy/Hull_08 BURNT.png" id="9_q1bo6"]
+[ext_resource type="AudioStream" uid="uid://btwd5qu32bwj6" path="res://Assets/Sounds Effects/explosion-sound-effect.mp3" id="11_72gxr"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_drkte"]
 animations = [{
@@ -70,7 +71,7 @@ position = Vector2(-0.000442505, 120)
 [node name="ExhaustAnimation" type="AnimatedSprite2D" parent="Body"]
 position = Vector2(3, 125)
 sprite_frames = SubResource("SpriteFrames_drkte")
-frame_progress = 0.345934
+frame_progress = 0.375242
 
 [node name="HitAnimation" type="AnimatedSprite2D" parent="Body" groups=["HitAnimation"]]
 sprite_frames = SubResource("SpriteFrames_2yhtv")
@@ -98,6 +99,9 @@ position = Vector2(-0.5, 2)
 shape = SubResource("CapsuleShape2D_2ckjp")
 
 [node name="Timer" type="Timer" parent="."]
+
+[node name="ExplosionSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_72gxr")
 
 [connection signal="body_entered" from="DetectArea" to="." method="_on_detect_area_body_entered"]
 [connection signal="body_exited" from="DetectArea" to="." method="_on_detect_area_body_exited"]

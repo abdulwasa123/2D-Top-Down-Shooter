@@ -22,7 +22,7 @@ func _ready():
 	if not shoot_timer.timeout.is_connected(_on_timer_timeout):
 		shoot_timer.timeout.connect(_on_timer_timeout)
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	if player_ref != null:
 		follow_player()
 		
@@ -111,6 +111,7 @@ func Die(damage_amount):
 			explosion.global_position = global_position # Move explosion to this dying enemy
 			explosion.visible = true
 			explosion.play("default")
+			$ExplosionSound.play()
 			await explosion.animation_finished
 			explosion.visible = false # Hide it so the next enemy can reuse it! (Do not queue_free this)
 		

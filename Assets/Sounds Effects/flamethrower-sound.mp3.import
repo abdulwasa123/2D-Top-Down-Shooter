@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://1wvlqyrsgn5r"
+path="res://.godot/imported/flamethrower-sound.mp3-904872587f78abf5c799775e6d515b9b.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds Effects/flamethrower-sound.mp3"
+dest_files=["res://.godot/imported/flamethrower-sound.mp3-904872587f78abf5c799775e6d515b9b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,130 @@
+[gd_scene load_steps=11 format=3 uid="uid://d1raixianvkds"]
+
+[ext_resource type="Texture2D" uid="uid://xj84glea760b" path="res://Assets/Sprites/Enemy/Hull_08.png" id="1_0pnp0"]
+[ext_resource type="Texture2D" uid="uid://cb0k6y8a8tnj8" path="res://Assets/Sprites/background.png" id="1_2h0ci"]
+[ext_resource type="Script" path="res://Scripts/main_menu.gd" id="1_nm7tb"]
+[ext_resource type="Texture2D" uid="uid://bxlsgkwbow7f2" path="res://Assets/Sprites/Enemy/Gun_07.png" id="2_8fe2l"]
+[ext_resource type="Texture2D" uid="uid://djw8776ywqoau" path="res://Assets/Sprites/Enemy/Sprite_Effects_Exhaust_01_000.png" id="3_al0km"]
+[ext_resource type="Texture2D" uid="uid://1hivq0hy82jg" path="res://Assets/Sprites/Enemy/Sprite_Effects_Exhaust_01_001.png" id="4_t483q"]
+[ext_resource type="Texture2D" uid="uid://du13ggikpurye" path="res://Assets/Sprites/Enemy/Sprite_Effects_Exhaust_01_002.png" id="5_6bdqs"]
+[ext_resource type="AudioStream" uid="uid://bmkfbhveaea30" path="res://Assets/Music/Echoes_of_the_Wasted_Lands.mp3" id="8_d0sk1"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ghvo0"]
+font_size = 60
+font_color = Color(0.427451, 0.298039, 0.258824, 1)
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6y6gr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_al0km")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_t483q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_6bdqs")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[node name="CanvasLayer" type="CanvasLayer"]
+script = ExtResource("1_nm7tb")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = -1
+anchor_left = 0.526
+anchor_top = 0.527
+anchor_right = 0.526
+anchor_bottom = 0.527
+offset_left = -638.952
+offset_top = -345.496
+offset_right = 2203.05
+offset_bottom = 1190.5
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("1_2h0ci")
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = -1
+anchor_left = 0.299
+anchor_top = 0.126
+anchor_right = 0.299
+anchor_bottom = 0.126
+offset_left = -252.448
+offset_top = -41.648
+offset_right = 253.552
+offset_bottom = 41.352
+text = "TANK ESCAPADES"
+label_settings = SubResource("LabelSettings_ghvo0")
+
+[node name="StartButton" type="Button" parent="."]
+anchors_preset = -1
+anchor_left = 0.296
+anchor_top = 0.339
+anchor_right = 0.296
+anchor_bottom = 0.339
+offset_left = -169.992
+offset_top = -44.672
+offset_right = 169.008
+offset_bottom = 44.328
+grow_horizontal = 2
+grow_vertical = 2
+text = "START GAME"
+
+[node name="SettingsButton" type="Button" parent="."]
+anchors_preset = -1
+anchor_left = 0.296
+anchor_top = 0.598
+anchor_right = 0.296
+anchor_bottom = 0.598
+offset_left = -169.992
+offset_top = -44.504
+offset_right = 169.008
+offset_bottom = 44.496
+grow_horizontal = 2
+grow_vertical = 2
+text = "SETTINGS"
+
+[node name="QuitButton" type="Button" parent="."]
+anchors_preset = -1
+anchor_left = 0.296
+anchor_top = 0.857
+anchor_right = 0.296
+anchor_bottom = 0.857
+offset_left = -169.992
+offset_top = -44.3361
+offset_right = 169.008
+offset_bottom = 44.6639
+grow_horizontal = 2
+grow_vertical = 2
+text = "QUIT"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(829, 360)
+rotation = -4.80489
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("1_0pnp0")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sprite2D"]
+texture_filter = 1
+position = Vector2(-32.641, -10.844)
+rotation = -0.862193
+texture = ExtResource("2_8fe2l")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Sprite2D"]
+texture_filter = 1
+position = Vector2(-4.44446, 124.444)
+sprite_frames = SubResource("SpriteFrames_6y6gr")
+frame_progress = 0.920405
+
+[node name="MainMenuMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_d0sk1")
+volume_db = -5.778
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]
