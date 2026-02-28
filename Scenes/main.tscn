@@ -2,10 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://cb0k6y8a8tnj8" path="res://Assets/Sprites/background.png" id="1_chr7q"]
 [ext_resource type="PackedScene" uid="uid://ydsi8kbrs1n8" path="res://Scenes/player.tscn" id="1_k87dy"]
-[ext_resource type="PackedScene" uid="uid://bfu35nxnv1ms6" path="res://Scenes/enemy.tscn" id="3_tusvg"]
 [ext_resource type="PackedScene" uid="uid://bggdnya0f8ktb" path="res://Scenes/explosive.tscn" id="4_ifb2l"]
 [ext_resource type="PackedScene" uid="uid://bajk815c6lajn" path="res://Scenes/UI.tscn" id="5_0sh6i"]
 [ext_resource type="Script" path="res://Scripts/UI.gd" id="6_ahqfi"]
+[ext_resource type="PackedScene" uid="uid://bcypax74e0p33" path="res://Scenes/enemy_spawner.tscn" id="7_v6mwn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l1dih"]
 size = Vector2(14, 1022)
@@ -128,36 +128,6 @@ offset_right = 1406.0
 offset_bottom = 7.0
 color = Color(0.112314, 0.142807, 0.185712, 1)
 
-[node name="Enemy" parent="." instance=ExtResource("3_tusvg")]
-position = Vector2(1078, 260)
-
-[node name="ExplosiveAnimation" parent="Enemy" instance=ExtResource("4_ifb2l")]
-position = Vector2(-2, -6)
-
-[node name="Enemy2" parent="." instance=ExtResource("3_tusvg")]
-position = Vector2(1934, 260)
-
-[node name="ExplosiveAnimation" parent="Enemy2" instance=ExtResource("4_ifb2l")]
-position = Vector2(-2, -6)
-
-[node name="Enemy3" parent="." instance=ExtResource("3_tusvg")]
-position = Vector2(2590, -180)
-
-[node name="ExplosiveAnimation" parent="Enemy3" instance=ExtResource("4_ifb2l")]
-position = Vector2(-2, -6)
-
-[node name="Enemy4" parent="." instance=ExtResource("3_tusvg")]
-position = Vector2(1854, -228)
-
-[node name="ExplosiveAnimation" parent="Enemy4" instance=ExtResource("4_ifb2l")]
-position = Vector2(-2, -6)
-
-[node name="Enemy5" parent="." instance=ExtResource("3_tusvg")]
-position = Vector2(766, -228)
-
-[node name="ExplosiveAnimation" parent="Enemy5" instance=ExtResource("4_ifb2l")]
-position = Vector2(-2, -6)
-
 [node name="UI" parent="." instance=ExtResource("5_0sh6i")]
 scale = Vector2(1.5, 1.5)
 transform = Transform2D(1.5, 0, 0, 1.5, 0, 0)
@@ -232,5 +202,9 @@ grow_vertical = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_6qu81")
 theme_override_styles/hover = SubResource("StyleBoxFlat_slepb")
 text = "RETRY"
+
+[node name="EnemySpawner" parent="." instance=ExtResource("7_v6mwn")]
+
+[node name="ExplosiveAnimation" parent="EnemySpawner" instance=ExtResource("4_ifb2l")]
 
 [connection signal="pressed" from="GameOverScreen/Button" to="Player" method="_on_button_pressed"]

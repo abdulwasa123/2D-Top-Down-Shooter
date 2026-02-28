@@ -62,6 +62,11 @@ func kill_player(damage_amount):
 		await $BloodAnimation.animation_finished
 		get_tree().paused = true
 		get_tree().get_first_node_in_group("GameOverScreen").visible = true
+		
+		# when dead default the lives to zero so it wont count negative 
+		# if enemy continues shooting when death animaton is playing
+		Global.PlayerLives = 0
+		
 	else:
 		start_hurt_sequence()
 
@@ -78,4 +83,6 @@ func start_hurt_sequence():
 
 func _on_button_pressed():
 	get_tree().paused = false
+	Global.PlayerLives = 10
+	Global.killCount = 0
 	get_tree().reload_current_scene()

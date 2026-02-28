@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://iykn8bngv4p0"
-path="res://.godot/imported/Sprite_Fire_Shots_Impact_B_000.png-28e0a925140e0e54ad3c95d19998dd9f.ctex"
+uid="uid://18ojv6ynnif2"
+path="res://.godot/imported/Enemy Bullet.png-f8817d1b8ef7a6269288a8d417a58042.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Enemy Fire/Sprite_Fire_Shots_Impact_B_000.png"
-dest_files=["res://.godot/imported/Sprite_Fire_Shots_Impact_B_000.png-28e0a925140e0e54ad3c95d19998dd9f.ctex"]
+source_file="res://Assets/Sprites/Enemy Fire/Enemy Bullet.png"
+dest_files=["res://.godot/imported/Enemy Bullet.png-f8817d1b8ef7a6269288a8d417a58042.ctex"]
 
 [params]
 

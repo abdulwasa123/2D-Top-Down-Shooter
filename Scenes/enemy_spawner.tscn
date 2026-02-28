@@ -1,20 +1,26 @@
-[gd_scene load_steps=2 format=3 uid="uid://bcypax74e0p33"]
+[gd_scene load_steps=3 format=3 uid="uid://bcypax74e0p33"]
 
 [ext_resource type="Script" path="res://Scripts/EnemySpawner.gd" id="1_ugxyo"]
+[ext_resource type="PackedScene" uid="uid://bfu35nxnv1ms6" path="res://Scenes/enemy.tscn" id="2_f7yqj"]
 
 [node name="EnemySpawner" type="Node2D"]
 script = ExtResource("1_ugxyo")
+enemy_scene = ExtResource("2_f7yqj")
 
 [node name="SpawnTimer" type="Timer" parent="."]
-wait_time = 2.0
+wait_time = 5.0
 autostart = true
 
 [node name="SpawnPoints" type="Node2D" parent="."]
 
 [node name="Marker2D" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(879, -96)
 
 [node name="Marker2D2" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(119, 254)
 
 [node name="Marker2D3" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1584, 330)
 
 [node name="Marker2D4" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(853, 538)
