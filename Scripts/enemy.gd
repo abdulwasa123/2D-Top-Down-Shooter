@@ -37,12 +37,12 @@ func _physics_process(_delta):
 
 func follow_player():
 	var distance_to_player = global_position.distance_to(player_ref.global_position)
-	# If the enemy is further than 50 pixels away, keep walking toward player
+	# If the enemy is further than 200 pixels away, keep walking toward player
 	if distance_to_player > 200:
 		var direction_to_player = (player_ref.global_position - global_position).normalized()
 		velocity = direction_to_player * speed
 	else:
-		# If they are closer than 50 pixels, stop walking!
+		# If they are closer than 200 pixels, stop walking!
 		velocity = Vector2.ZERO
 		
 	# Flip the enemy's visual body to face the player

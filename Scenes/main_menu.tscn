@@ -120,7 +120,7 @@ texture = ExtResource("2_8fe2l")
 texture_filter = 1
 position = Vector2(-4.44446, 124.444)
 sprite_frames = SubResource("SpriteFrames_6y6gr")
-frame_progress = 0.920405
+frame_progress = 0.542886
 
 [node name="MainMenuMusic" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("8_d0sk1")
