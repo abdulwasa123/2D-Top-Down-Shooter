@@ -71,7 +71,7 @@ position = Vector2(-0.000442505, 120)
 [node name="ExhaustAnimation" type="AnimatedSprite2D" parent="Body"]
 position = Vector2(3, 125)
 sprite_frames = SubResource("SpriteFrames_drkte")
-frame_progress = 0.375242
+frame_progress = 0.963219
 
 [node name="HitAnimation" type="AnimatedSprite2D" parent="Body" groups=["HitAnimation"]]
 sprite_frames = SubResource("SpriteFrames_2yhtv")

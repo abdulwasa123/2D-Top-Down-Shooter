@@ -62,7 +62,7 @@ script = ExtResource("1_gmr0j")
 position = Vector2(121, 0)
 rotation = 1.5708
 sprite_frames = SubResource("SpriteFrames_1rdou")
-frame_progress = 0.838389
+frame_progress = 0.905379
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(134, -1)
